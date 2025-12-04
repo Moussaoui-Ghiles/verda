@@ -1,0 +1,241 @@
+@import "tailwindcss";
+
+/* Verda Organic Design System - Premium Edition */
+
+:root {
+  /* Primary - Earth & Forest */
+  --forest-black: #1a1f16;
+  --deep-moss: #2d3a2a;
+  --living-green: #4a5d3f;
+  --sage: #6b7c5e;
+
+  /* Neutrals - Natural Materials */
+  --raw-linen: #f7f5f0;
+  --warm-stone: #ebe8e1;
+  --clay: #d8d4cb;
+
+  /* Accents - Precious & Warm */
+  --aged-brass: #c9a962;
+  --terracotta: #c17f59;
+
+  /* Semantic */
+  --text-primary: var(--forest-black);
+  --text-secondary: var(--sage);
+  --text-inverse: var(--raw-linen);
+
+  /* Backgrounds */
+  --background: var(--raw-linen);
+  --foreground: var(--forest-black);
+}
+
+@theme inline {
+  /* Colors */
+  --color-forest-black: var(--forest-black);
+  --color-deep-moss: var(--deep-moss);
+  --color-living-green: var(--living-green);
+  --color-sage: var(--sage);
+  --color-raw-linen: var(--raw-linen);
+  --color-warm-stone: var(--warm-stone);
+  --color-clay: var(--clay);
+  --color-aged-brass: var(--aged-brass);
+  --color-terracotta: var(--terracotta);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  /* Typography */
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-dm-sans);
+
+  /* Spacing Scale */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+  --spacing-30: 7.5rem;
+  --spacing-38: 9.5rem;
+  --spacing-42: 10.5rem;
+
+  /* Custom easing */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Premium Typography */
+.heading-hero {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.75rem, 8vw, 5rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+}
+
+.heading-1 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  line-height: 1.1;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+}
+
+.heading-2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.875rem, 4vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.heading-3 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.25;
+  font-weight: 400;
+}
+
+.heading-4 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  line-height: 1.35;
+  font-weight: 400;
+}
+
+.body-large {
+  font-size: 1.25rem;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+
+.body-base {
+  font-size: 1rem;
+  line-height: 1.75;
+  letter-spacing: 0.01em;
+}
+
+.body-small {
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+
+.overline {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 600;
+}
+
+/* Premium Selection */
+::selection {
+  background-color: var(--aged-brass);
+  color: var(--forest-black);
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: 2px solid var(--aged-brass);
+  outline-offset: 3px;
+}
+
+/* Smooth image loading */
+img {
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--warm-stone);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--clay);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sage);
+}
+
+/* Premium Card Hover */
+.card-premium {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card-premium:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px -12px rgba(26, 31, 22, 0.15);
+}
+
+/* Image Hover Zoom */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.05);
+}
+
+/* Text Gradient */
+.text-gradient {
+  background: linear-gradient(135deg, var(--aged-brass), var(--terracotta));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Smooth Page Transitions */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Premium Divider */
+.divider-premium {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--clay), transparent);
+}
+
+/* Texture Utility */
+.text-grain {
+  position: relative;
+}
+
+.text-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
